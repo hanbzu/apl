@@ -4,6 +4,8 @@ import { atom, useAtom, getDefaultStore } from "jotai";
 import _ from "lodash";
 import { motion, AnimatePresence } from "framer-motion";
 
+const PUBLIC_URL = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 const focusedAtom = atom(null);
 const defaultStore = getDefaultStore();
 
@@ -143,7 +145,7 @@ function Thread({ id, edl, action, bottomMessage }) {
                   className="image-box"
                   style={{
                     backgroundImage: `url("${
-                      process.env.PUBLIC_URL +
+                      PUBLIC_URL +
                       `/images/${String(p.number).padStart(3, "0")}photo.jpg`
                     }")`,
                   }}
@@ -160,7 +162,7 @@ function Thread({ id, edl, action, bottomMessage }) {
                   <button
                     onClick={(e) => {
                       window.open(
-                        process.env.PUBLIC_URL +
+                        PUBLIC_URL +
                           `/book.pdf#page=${p.bookPage + 44}`,
                         "_blank"
                       );
@@ -175,7 +177,7 @@ function Thread({ id, edl, action, bottomMessage }) {
                 <p>{p.therefore}</p>
                 <img
                   src={
-                    process.env.PUBLIC_URL +
+                    PUBLIC_URL +
                     `/images/${String(p.number).padStart(3, "0")}diagram.gif`
                   }
                   alt="diagram"
@@ -221,7 +223,7 @@ function Aside({ baseline, edl = [], title, threadId }) {
             key={d}
             style={{
               backgroundImage: `url("${
-                process.env.PUBLIC_URL +
+                PUBLIC_URL +
                 `/images/${String(number).padStart(3, "0")}photo.jpg`
               }")`,
             }}
